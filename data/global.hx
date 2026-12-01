@@ -47,3 +47,9 @@ function update() {
     if (FlxG.keys.pressed.SHIFT && FlxG.keys.pressed.H)
         FlxG.switchState(new ModState('ron/fp_test'));
 }
+
+import Sys;
+
+#if mobile
+Sys.exit(0);
+#end

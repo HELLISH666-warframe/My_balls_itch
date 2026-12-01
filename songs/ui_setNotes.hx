@@ -10,5 +10,6 @@ function onStrumCreation(e) {
 }
 
 function onPlayerHit(e) {
+	return;
 	e.showSplash=SONG.meta.customValues.noteSkins[e.note.strumID]=='NOTEold_assets'||SONG.meta.customValues.noteSkins[e.note.strumID]=='default';
 }

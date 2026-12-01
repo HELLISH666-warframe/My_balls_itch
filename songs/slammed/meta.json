@@ -1,10 +1,10 @@
 {
-	"displayName": "Slammed",
+	"displayName": "slammed",
 	"difficulties": ["hard"],
 	"bpm": 200,
 	"icon": "bambi",
 	"color": "#007F40",
 	"coopAllowed": true,
 	"opponentModeAllowed": true,
-	"customValues": {"noteSkins":["NOTEold_assets","NOTEold_assets"]}
+	"customValues": {"noteSkins":["NOTEold_assets","ron"]}
 }

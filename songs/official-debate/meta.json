@@ -1,10 +1,10 @@
 {
-	"displayName": "Official-debate",
+	"displayName": "official-debate",
 	"difficulties": ["hard"],
 	"bpm": 195,
 	"icon": "obama",
 	"color": "#0020C0",
 	"coopAllowed": true,
 	"opponentModeAllowed": true,
-	"customValues": {"noteSkins":["default","RON_NOTES"]}
+	"customValues": {"noteSkins":["default","ron"]}
 }

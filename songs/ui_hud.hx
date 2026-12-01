@@ -79,6 +79,13 @@ function postUpdate(elapsed:Float)
     healthBarBG1.clipRect = new FlxRect((2-health)/2*healthBarBG1.width,0,health/2*healthBarBG1.width,healthBarBG1.height);
 function postCreate() {
     missesTxt.font=accuracyTxt.font=scoreTxt.font=Paths.font("w95.otf");
+    if(StringTools.contains(boyfriend.curCharacter.toLowerCase(),'bf')&&
+        (StringTools.endsWith(curSong, "classic")||StringTools.contains(curSong,'redux'))) {
+            boyfriend.iconColor=0x01D8FF;
+            iconP1.setIcon('oldbf');
+            healthBar.createFilledBar(dad.iconColor, boyfriend.iconColor);
+            healthBar.updateFilledBar();
+        }
     if (!StringTools.endsWith(curSong, "classic")){
         healthBarBG.alpha = healthBar.alpha=0.0001;
     

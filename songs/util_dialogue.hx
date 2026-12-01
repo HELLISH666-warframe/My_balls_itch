@@ -1,14 +1,18 @@
-import flixel.util.FlxColor;
+import flixel.text.FlxText.FlxTextFormatMarkerPair;
 import flixel.text.FlxText.FlxTextFormat;
 import flixel.addons.display.FlxBackdrop;
-import flixel.math.FlxRect;
 import flixel.group.FlxSpriteGroup;
-import flixel.text.FlxText.FlxTextFormatMarkerPair;
-import StringTools;
-var didCancel = false;
+import flixel.math.FlxRect;
+var dialogueCam:FlxCamera;
 if (Assets.exists(Paths.file("songs/" + curSong + "/dialogue.json")) && PlayState.isStoryMode) {
+	dialogueCam = new FlxCamera();
+	dialogueCam.bgColor = 0;
+	FlxG.cameras.add(dialogueCam, false);
 	function onStartCountdown(event) {
 		event.cancel();
+		camHUD.alpha = 0;
+		playerStrums.notes.forEachAlive(function(notes) notes.alpha = 0);
+		cpuStrums.notes.forEachAlive(function(notes) notes.alpha = 0);
 	}
 	var spriteGroup = new FlxSpriteGroup();
 	public var dialogueWorks:Bool = true;
@@ -30,12 +34,14 @@ if (Assets.exists(Paths.file("songs/" + curSong + "/dialogue.json")) && PlayStat
 	var aliases:Array = [];
 	var retroes:Array = [];
 	function postCreate() {
+		moveCamera();
+		PlayState.instance.inCutscene=true;
 		finishCallback = startCountdown;
 		FlxG.sound.list.add(music);
 		backdropThingy = new FlxBackdrop(Paths.image("dialogue assets/barsLoopable"), FlxAxes.X);
 		bg = new FlxSprite().loadGraphic(Paths.image("dialogue assets/bg"));
 		add(spriteGroup);
-		spriteGroup.camera = camHUD;
+		spriteGroup.camera = dialogueCam;
 		spriteGroup.add(bg).scale.set(2,2);
 		spriteGroup.add(backdropThingy);
 		var portraiter = [];
@@ -104,10 +110,16 @@ if (Assets.exists(Paths.file("songs/" + curSong + "/dialogue.json")) && PlayStat
 	
 		spriteGroup.add(blackBox);
 	}
+
+	function onTryDance(e) {
+		e.cancel();
+		trace(e);
+	}
 	var time:Float = 0;
-	override function update(elapsed:Float) {
+	function update(elapsed:Float) {
 		if (STOP) return;
-		if (FlxG.keys.justPressed.ANY) 
+		if(controls.BACK&&finishedTyping) nextDialogue(dialogueJSON.length-curDialogue);
+		if (FlxG.keys.justPressed.ENTER||controls.ACCEPT) 
 			if (!finishedTyping) dialogText.skip() else nextDialogue(1);
 		time += elapsed;
 		dialogHand.x = 1075 + (Math.abs(Math.sin(3.5 * time)) * 10);
@@ -134,13 +146,17 @@ if (Assets.exists(Paths.file("songs/" + curSong + "/dialogue.json")) && PlayStat
 			music.fadeOut(2,0,function(twn:FlxTween) {
 				music.destroy();
 				finishCallback();
+				PlayState.instance.inCutscene=false;
 				remove(spriteGroup);
 				spriteGroup.destroy();
 			});
 			for (d=>i in retroes) FlxTween.tween(i, {alpha:0}, 1, {ease: FlxEase.quintOut});
 			for (d=>i in preloadPortraits) FlxTween.tween(i, {alpha:0}, 1, {ease: FlxEase.quintOut});
 			for (a in [bg, curPortrait, dialoguebox, dialogText, dialogHand, backdropThingy])
-				FlxTween.tween(a, {alpha: 0}, 1, {ease: FlxEase.quintOut});
+				FlxTween.tween(a, {alpha: 0}, 1, {ease: FlxEase.quintOut, onComplete: function() { FlxTween.tween(camHUD, {alpha: 1}, 1, {ease: FlxEase.quadInOut}); }});
+
+			for (a in [curPortrait, dialoguebox, dialogText, dialogHand])
+				FlxTween.tween(a, {y: a.y + 600}, 0.8, {ease: FlxEase.cubeIn, onComplete: function() { FlxTween.tween(camHUD, {alpha: 1}, 1, {ease: FlxEase.quadInOut}); }});
 			return;
 		}
 		var d = dialogueJSON[curDialogue];
@@ -196,7 +212,7 @@ if (Assets.exists(Paths.file("songs/" + curSong + "/dialogue.json")) && PlayStat
 		dialogText.completeCallback = function() {finishedTyping = true;dialogHand.visible = true;}
 	}
 	function cameraFlash(color:String, duration:Float) {
-		PlayState.instance.camHUD.flash(Std.parseInt(color), duration, null, true);
+		dialogueCam.flash(Std.parseInt(color), duration, null, true);
 	}
 	function playSound(sound:String) {
 		FlxG.sound.play(Paths.sound(sound));

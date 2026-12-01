@@ -6,7 +6,6 @@ function beatHit(curBeat) {
 	switch(curBeat) {
 		case 246:
 		dad.color = boyfriend.color = FlxColor.BLACK;
-		camGame.flash(FlxColor.WHITE, 1);
 		stage.getSprite("bg").visible=false;
 		stage.getSprite("nothing").visible=true;
 		case 278:
@@ -15,10 +14,7 @@ function beatHit(curBeat) {
 		gf.visible = stage.getSprite("bg").visible=true;
 		stage.getSprite("nothing").visible=false;
 		case 294:
-		camGame.flash(FlxColor.WHITE, 1);
 		iconP2.setIcon('trump');
-		remove(iconP1);
-		insert(members.indexOf(iconP2)+1, iconP1);
 		barbg2.color=0xE08B73;
 	}
 }

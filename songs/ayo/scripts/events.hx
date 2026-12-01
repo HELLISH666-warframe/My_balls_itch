@@ -35,38 +35,30 @@ function stepHit(curStep) {
 		FlxTween.tween(stage.getSprite("graadienter"), {y: stage.getSprite("graadienter").y - 40}, 0.4, {ease: FlxEase.backOut});
 	}
 	switch (curStep) {
-		case 1: camGame.fade(0xFF000000, 12.8, true);
-		case 128: defaultCamZoom = 0.7;
+		case 1:camGame.fade(0xFF000000, 12.8, true);
+		case 128:defaultCamZoom = 0.7;
 		camGame.color = FlxColor.WHITE;
 		stage.getSprite("graadienter").alpha = 1;
 		stage.getSprite("graadienter").visible = true;
 		fxtwo.visible = false;
 		stage.getSprite("bgLol").visible = false;
-		//triggerEventNote('Change Bars Size', '12', '1');
-		FlxG.camera.flash(FlxColor.WHITE, 1);
-		case 384: stage.getSprite("graadienter").alpha = 1;
+		case 384:stage.getSprite("graadienter").alpha = 1;
 		stage.getSprite("graadienter").visible = false;
 		defaultCamZoom = 0.8;
-		FlxG.camera.flash(FlxColor.WHITE, 1);
-		case 786: defaultCamZoom = 1;
+		case 786:defaultCamZoom = 1;
 		camGame.color = FlxColor.GRAY;
 		fxtwo.visible = true;
 		stage.getSprite("bgLol").visible = true;
-		FlxG.camera.flash(FlxColor.BLACK, 1);
-		case 1024:
-		defaultCamZoom = 0.9;
+		case 1024:defaultCamZoom = 0.9;
 		fxtwo.visible = false;
 		stage.getSprite("bgLol").visible = false;
-		FlxG.camera.flash(FlxColor.WHITE, 1);		
 		//case 1148:
 		//	FlxTween.tween(FlxG.camera, {zoom: 1.5}, 0.4, {ease: FlxEase.expoOut,});
-		case 1152: defaultCamZoom = 1;
-		case 1264: defaultCamZoom = 0.9;
-		case 1280: defaultCamZoom = 0.7;
+		case 1152:defaultCamZoom = 1;
+		case 1264:defaultCamZoom = 0.9;
+		case 1280:defaultCamZoom = 0.7;
 		camGame.color = FlxColor.WHITE;
 		stage.getSprite("graadienter").alpha = 1;
 		stage.getSprite("graadienter").visible = true;
-		//triggerEventNote('Change Bars Size', '12', '1');
-		FlxG.camera.flash(FlxColor.WHITE, 1);
 	}
 }
