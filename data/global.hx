@@ -48,8 +48,7 @@ function update() {
         FlxG.switchState(new ModState('ron/fp_test'));
 }
 
-import Sys;
-
 #if mobile
-Sys.exit(0);
+import funkin.backend.assets.ModsFolder;
+ModsFolder.switchMod(null);
 #end
