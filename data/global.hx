@@ -1,8 +1,7 @@
 #if mobile
-function preStateSwitch() {
 import funkin.backend.assets.ModsFolder;
+function preStateSwitch() ModsFolder.switchMod(null);
 ModsFolder.switchMod(null);
-}
 return;
 #end
 import haxe.io.Path;
