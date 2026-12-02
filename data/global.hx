@@ -3,6 +3,7 @@ function preStateSwitch() {
 import funkin.backend.assets.ModsFolder;
 ModsFolder.switchMod(null);
 }
+return;
 #end
 import haxe.io.Path;
 allowGitaroo = false;
