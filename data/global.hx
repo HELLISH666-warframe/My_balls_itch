@@ -1,3 +1,9 @@
+#if mobile
+function preStateSwitch() {
+import funkin.backend.assets.ModsFolder;
+ModsFolder.switchMod(null);
+}
+#end
 import haxe.io.Path;
 allowGitaroo = false;
 function new() {   
@@ -47,8 +53,3 @@ function update() {
     if (FlxG.keys.pressed.SHIFT && FlxG.keys.pressed.H)
         FlxG.switchState(new ModState('ron/fp_test'));
 }
-
-#if mobile
-import funkin.backend.assets.ModsFolder;
-ModsFolder.switchMod(null);
-#end
